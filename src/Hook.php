@@ -128,7 +128,7 @@ class Hook {
 				'agent' => $user,
 				'extra' => [
 					'pageid' => $page->getId(),
-					'revid' => $page->getRevision()->getId(),
+					'revid' => $page->getRevisionRecord()?->getId(),
 				],
 			] );
 		}
@@ -224,18 +224,13 @@ class Hook {
 			# Send them a notification!
 			$user = User::newFromId( $page->getUser() );
 
-			$revId = null;
-			$rev = $page->getRevision();
-			if ( $rev ) {
-				$revId = $rev->getId();
-			}
 			EchoEvent::create( [
 				'type' => 'categorywatch-remove',
 				'title' => $cat->getTitle(),
 				'agent' => $user,
 				'extra' => [
 					'pageid' => $page->getId(),
-					'revid' => $revId
+					'revid' => $page->getRevisionRecord()?->getId(),
 				],
 			] );
 		}
